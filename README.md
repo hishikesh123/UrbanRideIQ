@@ -70,27 +70,58 @@ UrbanRideIQ demonstrates a production-style architecture using the “right tool
 ## Repository structure
 
 ```text
-.
-├── mapreduce/
-│   ├── Task1-run.sh
-│   ├── Task2-run.sh
-│   ├── Task3-run.sh                  
-│   ├── mapper_*.py
-│   ├── reducer_*.py                
-├── pig/
-│   ├── run.sh
-│   ├── pipeline.pig
-│   └── udf/
-│       └── fare_band.py              
+UrbanRideIQ/
+├── batch/
+│   ├── mapreduce/
+│   │   ├── task1/
+│   │   │   ├── Task1-run.sh
+│   │   │   ├── mapper.py
+│   │   │   └── reducer.py
+│   │   ├── task2/
+│   │   │   ├── Task2-run.sh
+│   │   │   ├── mapper.py
+│   │   │   ├── reducer.py
+│   │   │   └── initialization.txt
+│   │   └── task3/
+│   │       ├── Task3-run.sh
+│   │       ├── join_mapper.py
+│   │       ├── join_reducer.py
+│   │       ├── count_mapper.py
+│   │       ├── count_reducer.py
+│   │       ├── sort_mapper.py
+│   │       └── sort_reducer.py
+│   │
+│   └── pig/
+│       ├── run.sh
+│       ├── pipeline.pig
+│       └── udf/
+│           └── fare_band.py
+│
 ├── streaming/
 │   ├── build.sbt
-│   ├── src/main/scala/.../StreamingApp.scala
-│   └── assembly.sbt                  # if using fat-jar assembly
+│   ├── assembly.sbt
+│   └── src/
+│       └── main/
+│           └── scala/
+│               └── streaming/
+│                   └── StreamingApp.scala
+│
+├── data/
+│   └── sample/
+│       ├── Trips.txt
+│       ├── Taxis.txt
+│       ├── Companies.txt
+│       └── stream/
+│           └── batch1.txt
+│
 ├── docs/
 │   ├── architecture.png
+│   ├── pipeline.md
 │   └── sample_outputs.md
-└── data/
-    └── sample/                       
+│
+├── README.md
+└── .gitignore
+                  
 ```
 ---
 
