@@ -1,0 +1,15 @@
+# Do not commit Hadoop streaming jar or big artifacts
+hadoop-streaming-*.jar
+*.jar
+
+# Common outputs/temp
+output/
+outputs/
+tmp/
+temp/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
